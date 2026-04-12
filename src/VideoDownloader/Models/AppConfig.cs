@@ -1,7 +1,7 @@
 using System;
 using System.Text.Json.Serialization;
 
-namespace AntigravityVideoDownloader.Models
+namespace VideoDownloader.Models
 {
     public class AppConfig
     {

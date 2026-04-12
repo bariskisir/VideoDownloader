@@ -1,8 +1,6 @@
-# Antigravity Video Downloader
+# VideoDownloader
 
 A lightweight, modern Windows desktop application to fetch and download videos from YouTube and other platforms.
-
-<img src="screenshot.png" alt="Screenshot" width="50%">
 
 ## Features & Usage
 - **Multi-URL Fetching**: Paste multiple URLs and fetch their available resolutions.

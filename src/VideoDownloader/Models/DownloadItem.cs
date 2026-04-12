@@ -2,7 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using System;
 using System.Threading;
 
-namespace AntigravityVideoDownloader.Models
+namespace VideoDownloader.Models
 {
     public enum DownloadStatus
     {

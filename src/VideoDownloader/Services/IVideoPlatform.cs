@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using AntigravityVideoDownloader.Models;
+using VideoDownloader.Models;
 
-namespace AntigravityVideoDownloader.Services
+namespace VideoDownloader.Services
 {
     public interface IVideoPlatform
     {

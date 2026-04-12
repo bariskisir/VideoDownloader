@@ -1,11 +1,11 @@
 using System.Reflection;
 using System.Windows;
 
-[assembly: AssemblyTitle("AntigravityVideoDownloader")]
+[assembly: AssemblyTitle("VideoDownloader")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("AntigravityVideoDownloader")]
+[assembly: AssemblyProduct("VideoDownloader")]
 
 [assembly: ThemeInfo(
     ResourceDictionaryLocation.None,

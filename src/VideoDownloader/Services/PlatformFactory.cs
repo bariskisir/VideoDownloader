@@ -1,6 +1,6 @@
 using System.Threading.Tasks;
 
-namespace AntigravityVideoDownloader.Services
+namespace VideoDownloader.Services
 {
     public static class PlatformFactory
     {

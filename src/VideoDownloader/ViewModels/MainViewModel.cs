@@ -6,12 +6,12 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
-using AntigravityVideoDownloader.Models;
-using AntigravityVideoDownloader.Services;
+using VideoDownloader.Models;
+using VideoDownloader.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace AntigravityVideoDownloader.ViewModels
+namespace VideoDownloader.ViewModels
 {
     public partial class MainViewModel : ObservableObject
     {
@@ -50,7 +50,7 @@ namespace AntigravityVideoDownloader.ViewModels
         public MainViewModel()
         {
             TotalDownloadSpeed = "";
-            string defaultFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "AntigravityVideos");
+            string defaultFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "VideoDownloader");
 
             string savedFolder = defaultFolder;
 

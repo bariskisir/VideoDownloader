@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using AntigravityVideoDownloader.Models;
+using VideoDownloader.Models;
 using YoutubeDLSharp;
 using YoutubeDLSharp.Options;
 
-namespace AntigravityVideoDownloader.Services
+namespace VideoDownloader.Services
 {
     public class YoutubePlatform : IVideoPlatform
     {

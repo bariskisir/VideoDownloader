@@ -1,7 +1,7 @@
 ﻿using System.Windows;
-using AntigravityVideoDownloader.Models;
+using VideoDownloader.Models;
 
-namespace AntigravityVideoDownloader
+namespace VideoDownloader
 {
     public partial class App : System.Windows.Application
     {

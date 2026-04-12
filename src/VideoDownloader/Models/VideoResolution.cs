@@ -1,4 +1,4 @@
-namespace AntigravityVideoDownloader.Models
+namespace VideoDownloader.Models
 {
     public class VideoResolution
     {

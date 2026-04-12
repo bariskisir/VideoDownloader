@@ -3,17 +3,17 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using AntigravityVideoDownloader.Models;
+using VideoDownloader.Models;
 using YoutubeDLSharp;
 using YoutubeDLSharp.Options;
 
-namespace AntigravityVideoDownloader.Services
+namespace VideoDownloader.Services
 {
-    public class KickPlatform : IVideoPlatform
+    public class TwitchPlatform : IVideoPlatform
     {
         private readonly YoutubeDL _ytdl;
 
-        public KickPlatform()
+        public TwitchPlatform()
         {
             _ytdl = new YoutubeDL
             {
@@ -41,41 +41,37 @@ namespace AntigravityVideoDownloader.Services
             {
                 var availableResolutions = new List<VideoResolution>();
                 
-                // Try to find formats with Height
-                var formatsWithHeight = res.Data.Formats
-                    .Where(f => f.Height != null && f.Extension != "none")
+                var formats = res.Data.Formats
+                    .Where(f => f.Extension == "mp4" && f.VideoCodec != "none")
                     .GroupBy(f => f.Height)
                     .Select(g => g.OrderByDescending(f => f.Bitrate ?? 0).First())
                     .OrderByDescending(f => f.Height)
                     .ToList();
 
-                foreach (var f in formatsWithHeight)
+                foreach (var f in formats)
                 {
                     availableResolutions.Add(new VideoResolution
                     {
                         FormatId = f.FormatId,
-                        Resolution = $"{f.Height}p",
+                        Resolution = f.FormatId.Contains("p") ? f.FormatId : $"{f.Height}p",
                         Extension = f.Extension ?? "mp4"
                     });
                 }
+                
+                var audioFormat = res.Data.Formats.FirstOrDefault(f => f.FormatId == "Audio_Only" || (f.VideoCodec == "none" && f.AudioCodec != "none"));
+                if (audioFormat != null)
+                {
+                    availableResolutions.Add(new VideoResolution
+                    {
+                        FormatId = audioFormat.FormatId,
+                        Resolution = "Audio Only",
+                        Extension = "mp3"
+                    });
+                }
 
-                // If no formats with Height are found (like in Kick Clips), use the available formats or fallback to "best"
                 if (!availableResolutions.Any())
                 {
-                    var bestFormat = res.Data.Formats.OrderByDescending(f => f.Bitrate ?? 0).FirstOrDefault(f => f.Extension != "none");
-                    if (bestFormat != null)
-                    {
-                         availableResolutions.Add(new VideoResolution
-                         {
-                             FormatId = bestFormat.FormatId,
-                             Resolution = "Best available",
-                             Extension = bestFormat.Extension ?? "mp4"
-                         });
-                    }
-                    else
-                    {
-                        availableResolutions.Add(new VideoResolution { FormatId = "best", Resolution = "Best available", Extension = "mp4" });
-                    }
+                    availableResolutions.Add(new VideoResolution { FormatId = "best", Resolution = "Best available", Extension = "mp4" });
                 }
 
                 return new VideoInfoResult
@@ -110,9 +106,15 @@ namespace AntigravityVideoDownloader.Services
             var options = new OptionSet
             {
                 Format = item.FormatId,
-                MergeOutputFormat = DownloadMergeFormat.Mp4,
+                MergeOutputFormat = item.Resolution == "Audio Only" ? DownloadMergeFormat.Unspecified : DownloadMergeFormat.Mp4,
                 ConcurrentFragments = 4
             };
+
+            if (item.Resolution == "Audio Only")
+            {
+                options.ExtractAudio = true;
+                options.AudioFormat = AudioConversionFormat.Mp3;
+            }
 
             var res = await _ytdl.RunVideoDownload(
                 item.Url,
